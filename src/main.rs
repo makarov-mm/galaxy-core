@@ -1,9 +1,9 @@
 //! Galaxy: a real-time 3D Barnes-Hut N-body sandbox rendered with raw OpenGL.
 
 mod app;
-mod camera;
 mod gfx;
-mod math;
+use galaxy::{camera, math};
+#[path = "sim/mod.rs"]
 mod sim;
 
 use std::process::ExitCode;

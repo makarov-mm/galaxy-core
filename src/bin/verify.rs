@@ -29,7 +29,7 @@ fn main() {
     println!("[0] Camera math");
     let view = Mat4::look_at(vec3(0.0, 0.0, 10.0), Vec3::ZERO, vec3(0.0, 1.0, 0.0));
     let proj = Mat4::perspective(60f32.to_radians(), 1.0, 0.1, 100.0);
-    let vp = proj.mul(&view);
+    let vp = proj * view;
     let c = vp.transform_point(Vec3::ZERO);
     let off = vp.transform_point(vec3(2.0, 0.0, 0.0));
     println!("    origin -> ({:.3}, {:.3}, {:.3})  [expect ~0,0 and -1<z<1]", c.x, c.y, c.z);

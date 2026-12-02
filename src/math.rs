@@ -157,6 +157,17 @@ impl Mat4 {
         Mat4(m)
     }
 
+    /// Transform a point, returning the perspective-divided result.
+    pub fn transform_point(&self, p: Vec3) -> Vec3 {
+        let m = &self.0;
+        let x = m[0] * p.x + m[4] * p.y + m[8] * p.z + m[12];
+        let y = m[1] * p.x + m[5] * p.y + m[9] * p.z + m[13];
+        let z = m[2] * p.x + m[6] * p.y + m[10] * p.z + m[14];
+        let w = m[3] * p.x + m[7] * p.y + m[11] * p.z + m[15];
+        let inv = if w.abs() > 1e-9 { 1.0 / w } else { 1.0 };
+        Vec3 { x: x * inv, y: y * inv, z: z * inv }
+    }
+
     pub fn as_array(&self) -> &[f32; 16] {
         &self.0
     }
